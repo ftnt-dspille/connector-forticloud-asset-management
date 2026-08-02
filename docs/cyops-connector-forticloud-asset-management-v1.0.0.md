@@ -212,3 +212,40 @@ The `Sample - forticloud-asset-management - 1.0.0` playbook collection comes bun
 - Update Product Description
 
 **Note**: If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection since the sample playbook collection gets deleted during connector upgrade and delete.
+
+## Troubleshooting
+
+### Operations return `errorCode -2 "Unexpected error"`
+
+The connector authenticates successfully (a valid OAuth token is obtained from
+`customerapiauth.fortinet.com`), but **every** product/asset operation returns:
+
+```json
+{"error": {"errorCode": -2, "message": "Unexpected error"}}
+```
+
+This is **not** a connector, credential, or request-payload problem. It is a
+FortiCloud-side **entitlement / IAM permission gap**: the API user does not have an
+effective **Asset Management** permission profile granted to it.
+
+To resolve, the **account owner** must complete the IAM setup in the FortiCloud
+console -- see [Create an API User in FortiCloud](#create-an-api-user-in-forticloud)
+above. Specifically:
+
+1. Confirm a Permission Profile exists with the **Asset Management** portal added
+   and its **Access** slider enabled at **Read/Write** (steps 5-10).
+2. Confirm that profile is actually **assigned to the API user** in use (steps
+   11-15). A user created before the profile existed will not pick it up
+   retroactively -- re-assign the profile.
+3. Allow a few minutes for the entitlement to propagate, then retry.
+
+Until the API user has an effective Asset Management entitlement, all asset
+queries return `-2` regardless of `serialNumber`, `expireBefore`, date format, or
+`accountId`.
+
+### `errorCode 301 "Request should include a positive number for accountId"`
+
+`accountId` is **mandatory for Org-scope API users** (optional for Local-scope).
+Supply it via the connector's `account_id` configuration field (or the `accountId`
+field on the operation). The account ID is the numeric FortiCloud account number
+(e.g. `1245007`), not the API user UUID.

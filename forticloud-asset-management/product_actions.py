@@ -13,17 +13,43 @@ def list_assets(config: dict, params: dict) -> dict:
     method = "POST"  # GET/POST/PUT/DELETE
     serial_number = params.get("serial_number")
     expire_before = params.get("expire_before")
+    product_model = params.get("product_model")
+    # Deliberately NOT defaulted to "Registered": sending a status the caller did
+    # not ask for silently drops every asset in any other state.
+    status = params.get("status")
 
-    data = {
-        "serialNumber": serial_number
-    }
-    # Only add expiry day if one is provided
+    # accountId is MANDATORY for Org-scope API users (optional for Local-scope);
+    # without it the API rejects the call with errorCode 301. Resolved from the
+    # connector config (account_id field) so it need not be re-entered per call.
+    # The field is optional, so a Local-scope user leaves it blank and it arrives
+    # as "" rather than None -- only validate once we know something was entered.
+    account_id = config.get("account_id")
+    if isinstance(account_id, str):
+        account_id = account_id.strip()
+    if account_id:
+        try:
+            account_id = int(account_id)
+        except (TypeError, ValueError):
+            raise ValueError("account_id must be a positive integer (e.g. 1245007)")
+
+    data = {}
+    # Per the FortiCare /products/list spec, at least one of serialNumber or
+    # expireBefore must be present (errorCode 101 otherwise).
+    if serial_number:
+        data["serialNumber"] = serial_number
     if expire_before:
-        data.update({"expireBefore": expire_before})
+        data["expireBefore"] = expire_before
+    if product_model:
+        data["productModel"] = product_model
+    if account_id:
+        data["accountId"] = account_id
+    if status:
+        data["status"] = status
 
     forticare = MakeRestApiCall(config=config)
     response = forticare.make_request(endpoint=endpoint, method=method, headers=forticare.headers, json_data=data)
     return response
+
 
 
 # Register multiple products and contracts in one request

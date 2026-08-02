@@ -56,6 +56,17 @@
         "tooltip": "Specify the client ID for FortiCloud site to connect and perform automated operations, i.e assetmanagement"
       },
       {
+        "name": "account_id",
+        "title": "Account ID",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "placeholder": "For example: 1245007",
+        "description": "Specify the numeric FortiCloud account number to scope asset operations to. This is mandatory for Org-scope API users, which the API rejects with errorCode 301 when it is missing, and optional for Local-scope API users. This is the account number, not the API ID.",
+        "tooltip": "Mandatory for Org-scope API users, optional for Local-scope. The numeric FortiCloud account number, not the API ID."
+      },
+      {
         "name": "verify_ssl",
         "title": "Verify SSL",
         "type": "checkbox",
@@ -120,6 +131,28 @@
               }
             ]
           }
+        },
+        {
+          "title": "Product Model",
+          "name": "product_model",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "placeholder": "For example: FortiGate-90D",
+          "description": "Optionally specify a product model to restrict the results to that model.",
+          "tooltip": "Optionally specify a product model to restrict the results to that model."
+        },
+        {
+          "title": "Status",
+          "name": "status",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "placeholder": "For example: Registered",
+          "description": "Optionally specify a registration status to restrict the results to. Leave this field blank to return assets of every status.",
+          "tooltip": "Optionally specify a registration status to restrict the results to. Leave this field blank to return assets of every status."
         }
       ],
       "output_schema": {

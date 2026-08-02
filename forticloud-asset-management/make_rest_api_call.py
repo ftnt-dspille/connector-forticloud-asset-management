@@ -25,10 +25,13 @@ class MakeRestApiCall:
 
     def __init__(self, config):
         self.server_url = config.get('server_url', '').strip().strip('/')
-        if not self.server_url.startswith('http') or not self.server_url.startswith('https'):
-            self.server_url = 'https://{0}/ES/api/registration/v3'.format(self.server_url)
-        else:
-            self.server_url = self.server_url + '/ES/api/registration/v3'
+        # Only prepend the scheme when the user gave a bare host. The previous
+        # `not startswith('http') or not startswith('https')` was always true for
+        # an `http://` URL (it starts with 'http' but not 'https'), double-wrapping
+        # it into `https://http://host/...` and breaking the request.
+        if not self.server_url.startswith(('http://', 'https://')):
+            self.server_url = 'https://{0}'.format(self.server_url)
+        self.server_url = self.server_url + '/ES/api/registration/v3'
         self.api_id = config.get("api_id")
         self.password = config.get("password")
         self.client_id = config.get("client_id")
