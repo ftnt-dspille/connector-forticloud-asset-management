@@ -703,7 +703,70 @@
           "description": "Select this option if the license is for a government organization. By default, it unchecked, i.e., set to False."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "build": "",
+        "error": "",
+        "token": "",
+        "status": "",
+        "message": "",
+        "version": "",
+        "assetDetails": {
+          "productModel": "",
+          "serialNumber": "",
+          "description": "",
+          "isDecommissioned": "",
+          "partner": "",
+          "registrationDate": "",
+          "warrantySupports": [],
+          "assetGroups": [],
+          "contracts": [
+            {
+              "sku": "",
+              "terms": [
+                {
+                  "endDate": "",
+                  "startDate": "",
+                  "supportType": ""
+                }
+              ],
+              "contractNumber": ""
+            }
+          ],
+          "productModelEoR": "",
+          "productModelEoS": "",
+          "license": [
+            {
+              "licenseSKU": "",
+              "licenseFile": "",
+              "licenseType": "",
+              "licenseNumber": "",
+              "expirationDate": ""
+            }
+          ],
+          "entitlements": [
+            {
+              "type": "",
+              "level": "",
+              "endDate": "",
+              "typeDesc": "",
+              "levelDesc": "",
+              "startDate": ""
+            }
+          ],
+          "location": {
+            "fax": "",
+            "city": "",
+            "email": "",
+            "phone": "",
+            "address": "",
+            "company": "",
+            "addressId": "",
+            "postalCode": "",
+            "countryCode": "",
+            "stateOrProvince": ""
+          }
+        }
+      }
     },
     {
       "operation": "download_license",
@@ -727,7 +790,16 @@
           "description": "Specify the serial number of the product to download its associated license key file from FortiCloud Asset Management."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "build": "",
+        "error": "",
+        "token": "",
+        "status": "",
+        "message": "",
+        "version": "",
+        "serialNumber": "",
+        "licenseFile": ""
+      }
     },
     {
       "operation": "generic_api_call",
@@ -779,7 +851,14 @@
           "description": "Specify the request payload that you want to send with the API call request. Use empty brackets ([]) if there is no payload."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "build": "",
+        "error": "",
+        "token": "",
+        "status": "",
+        "message": "",
+        "version": ""
+      }
     },
     {
       "operation": "register_service",
@@ -835,7 +914,70 @@
           "description": "Select this option if the service is for a government organization. By default, it unchecked, i.e., set to False."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "build": "",
+        "error": "",
+        "token": "",
+        "status": "",
+        "message": "",
+        "version": "",
+        "assetDetails": {
+          "productModel": "",
+          "serialNumber": "",
+          "description": "",
+          "isDecommissioned": "",
+          "partner": "",
+          "registrationDate": "",
+          "warrantySupports": [],
+          "assetGroups": [],
+          "contracts": [
+            {
+              "sku": "",
+              "terms": [
+                {
+                  "endDate": "",
+                  "startDate": "",
+                  "supportType": ""
+                }
+              ],
+              "contractNumber": ""
+            }
+          ],
+          "productModelEoR": "",
+          "productModelEoS": "",
+          "license": [
+            {
+              "licenseSKU": "",
+              "licenseFile": "",
+              "licenseType": "",
+              "licenseNumber": "",
+              "expirationDate": ""
+            }
+          ],
+          "entitlements": [
+            {
+              "type": "",
+              "level": "",
+              "endDate": "",
+              "typeDesc": "",
+              "levelDesc": "",
+              "startDate": ""
+            }
+          ],
+          "location": {
+            "fax": "",
+            "city": "",
+            "email": "",
+            "phone": "",
+            "address": "",
+            "company": "",
+            "addressId": "",
+            "postalCode": "",
+            "countryCode": "",
+            "stateOrProvince": ""
+          }
+        }
+      }
     }
   ]
 }
