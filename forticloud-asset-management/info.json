@@ -705,19 +705,32 @@
       ],
       "output_schema": {
         "build": "",
-        "error": "",
+        "error": {
+          "errorCode": "",
+          "message": ""
+        },
         "token": "",
         "status": "",
         "message": "",
         "version": "",
         "assetDetails": {
+          "accountId": "",
           "productModel": "",
           "serialNumber": "",
           "description": "",
           "isDecommissioned": "",
           "partner": "",
           "registrationDate": "",
-          "warrantySupports": [],
+          "warrantySupports": [
+            {
+              "type": "",
+              "level": "",
+              "endDate": "",
+              "typeDesc": "",
+              "levelDesc": "",
+              "startDate": ""
+            }
+          ],
           "assetGroups": [],
           "contracts": [
             {
@@ -734,25 +747,27 @@
           ],
           "productModelEoR": "",
           "productModelEoS": "",
-          "license": [
-            {
-              "licenseSKU": "",
-              "licenseFile": "",
-              "licenseType": "",
-              "licenseNumber": "",
-              "expirationDate": ""
-            }
-          ],
+          "license": {
+            "licenseSKU": "",
+            "licenseFile": "",
+            "licenseType": "",
+            "licenseNumber": "",
+            "experationDate": ""
+          },
+          "licenseKeys": [],
           "entitlements": [
             {
               "type": "",
               "level": "",
+              "units": "",
               "endDate": "",
               "typeDesc": "",
               "levelDesc": "",
               "startDate": ""
             }
           ],
+          "folderId": "",
+          "folderPath": "",
           "location": {
             "fax": "",
             "city": "",
@@ -764,7 +779,8 @@
             "postalCode": "",
             "countryCode": "",
             "stateOrProvince": ""
-          }
+          },
+          "warrantyTypeName": ""
         }
       }
     },
@@ -792,7 +808,10 @@
       ],
       "output_schema": {
         "build": "",
-        "error": "",
+        "error": {
+          "errorCode": "",
+          "message": ""
+        },
         "token": "",
         "status": "",
         "message": "",
@@ -853,7 +872,10 @@
       ],
       "output_schema": {
         "build": "",
-        "error": "",
+        "error": {
+          "errorCode": "",
+          "message": ""
+        },
         "token": "",
         "status": "",
         "message": "",
@@ -916,19 +938,32 @@
       ],
       "output_schema": {
         "build": "",
-        "error": "",
+        "error": {
+          "errorCode": "",
+          "message": ""
+        },
         "token": "",
         "status": "",
         "message": "",
         "version": "",
         "assetDetails": {
+          "accountId": "",
           "productModel": "",
           "serialNumber": "",
           "description": "",
           "isDecommissioned": "",
           "partner": "",
           "registrationDate": "",
-          "warrantySupports": [],
+          "warrantySupports": [
+            {
+              "type": "",
+              "level": "",
+              "endDate": "",
+              "typeDesc": "",
+              "levelDesc": "",
+              "startDate": ""
+            }
+          ],
           "assetGroups": [],
           "contracts": [
             {
@@ -945,25 +980,27 @@
           ],
           "productModelEoR": "",
           "productModelEoS": "",
-          "license": [
-            {
-              "licenseSKU": "",
-              "licenseFile": "",
-              "licenseType": "",
-              "licenseNumber": "",
-              "expirationDate": ""
-            }
-          ],
+          "license": {
+            "licenseSKU": "",
+            "licenseFile": "",
+            "licenseType": "",
+            "licenseNumber": "",
+            "experationDate": ""
+          },
+          "licenseKeys": [],
           "entitlements": [
             {
               "type": "",
               "level": "",
+              "units": "",
               "endDate": "",
               "typeDesc": "",
               "levelDesc": "",
               "startDate": ""
             }
           ],
+          "folderId": "",
+          "folderPath": "",
           "location": {
             "fax": "",
             "city": "",
@@ -975,7 +1012,8 @@
             "postalCode": "",
             "countryCode": "",
             "stateOrProvince": ""
-          }
+          },
+          "warrantyTypeName": ""
         }
       }
     }
