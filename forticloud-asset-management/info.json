@@ -1,7 +1,7 @@
 {
   "name": "forticloud-asset-management",
   "label": "FortiCloud Asset Management",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "Asset Management is an easy-to-use portal to register, organize and view all Fortinet products and services in FortiCloud. New products, licenses, or contracts can be registered and managed with the Asset Management portal. Registered products are displayed in the Product List as well as a customizable folder structure called My Assets.",
   "publisher": "Fortinet CSE",
   "cs_approved": true,
